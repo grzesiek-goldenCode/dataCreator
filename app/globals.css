@@ -18,6 +18,14 @@
     --foreground: #ededed;
   }
 }
+@layer components {
+  .form-input {
+    @apply p-2 m-2 border-2 border-gray-200 rounded-lg;
+  }
+  .form-button {
+    @apply p-2 bg-violet-400 rounded-lg font-semibold;
+  }
+}
 
 body {
   background: var(--background);
