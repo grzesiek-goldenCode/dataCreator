@@ -16,21 +16,62 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Simple data generator for SEO dynamic pages for landing page template.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Local Landing Page Content Generator
 
-## Learn More
+This is a simple internal tool for generating SEO-friendly landing page content based on cities and services.
 
-To learn more about Next.js, take a look at the following resources:
+The application uses the OpenAI API to generate short, natural-language content in a structured JSON format that can be easily previewed, copied, or saved to a file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+What it does
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You provide a list of cities and a list of services
 
-## Deploy on Vercel
+For each city × service combination, the app generates content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each result contains:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+{
+"title": "...",
+"intro": "...",
+"description": "..."
+}
+
+The generated data can be:
+
+previewed in the browser as formatted JSON
+
+copied to the clipboard
+
+saved locally as a JSON file
+
+Tech stack
+
+Next.js (TypeScript)
+
+React
+
+OpenAI API
+
+Requirements
+
+Node.js 18+ (recommended)
+
+An OpenAI API key
+
+Environment variables
+
+Create a .env.local file in the root of the project:
+
+OPENAI_API_KEY=your_openai_api_key_here
+
+The app will not work without a valid API key.
+
+Notes
+
+This is a local / internal tool intended for testing and content generation
+
+File saving works in a Node.js runtime (local development)
+
+The architecture separates generation and saving, so generated data is only saved when explicitly requested
